@@ -278,11 +278,21 @@ test('Balance Simulation: Lv.1 duel is tactical, Lv.1 vs Boss loses, Prepared Lv
   closeBattle(endgame);
 });
 
-test('Heimatmuseum is at its verified Am Hanseufer 1 historic granary GPS & all 18 NPCs have multi-outcome branching dialogues', () => {
-  // 1) Verified Heimatmuseum GPS (Alter Speicher, Am Hanseufer 1: 53°54′29″N 13°01′40″O)
-  assert.equal(LOCATION_BY_ID.heimatmuseum.lat, 53.906194);
-  assert.equal(LOCATION_BY_ID.heimatmuseum.lon, 13.030139);
-  assert.ok(LOCATION_BY_ID.heimatmuseum.address.includes('Am Hanseufer 1'));
+test('Heimatmuseum is at Adolf-Pompe-Straße 12–15, historical facts are accurate & all 20 NPCs have multi-outcome branching dialogues', () => {
+  // 1) Verified Heimatmuseum GPS (ehemaliges Landratsamt, Adolf-Pompe-Straße 12–15)
+  assert.equal(LOCATION_BY_ID.heimatmuseum.lat, 53.902093);
+  assert.equal(LOCATION_BY_ID.heimatmuseum.lon, 13.047721);
+  assert.ok(LOCATION_BY_ID.heimatmuseum.address.includes('Adolf-Pompe-Straße 12–15'));
+
+  // Regression guard for corrected Demmin historical facts
+  const allText = JSON.stringify({ LOCATIONS, LORE_PAGES, PEOPLE_LORE, NPCS });
+  assert.ok(!allText.includes('1867er'), 'Organ must not be labeled 1867er');
+  assert.ok(!allText.includes('von 1867'), 'Organ must not be labeled von 1867');
+  assert.ok(!allText.includes('steilen Demminer Hafenbahn'), 'Hafenbahn was not steep');
+  assert.ok(!allText.includes('steile Hafenbahn'), 'Hafenbahn was not steep');
+  assert.ok(!allText.includes('Am Hanseufer 1'), 'Museum is not at Am Hanseufer 1');
+  assert.ok(LORE_PAGES.lore_heimatmuseum_1924.text.de.includes('1922'));
+  assert.ok(LORE_PAGES.lore_heimatmuseum_1924.text.de.includes('1925'));
 
   // 2) All 10 real-people lore cards are complete in DE & EN
   const bioKeys = Object.keys(PEOPLE_LORE);

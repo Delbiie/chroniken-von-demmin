@@ -1414,8 +1414,8 @@ export const DUNGEONS = {
     faction: 'hanse',
     name: { de: 'Kirchengewölbe von St. Bartholomäi', en: 'Vaulted Crypt of St. Bartholomaei' },
     desc: {
-      de: '3 Kammern tief unter der 1867er Grüneberg-Orgel. Belohnung: Hellebarde von St. Bartholomäi!',
-      en: '3 vaulted chambers beneath the 1867 Grüneberg organ. Reward: Halberd of St. Bartholomaei!',
+      de: '3 Kammern tief unter der Buchholz-Grüneberg-Orgel. Belohnung: Hellebarde von St. Bartholomäi!',
+      en: '3 vaulted chambers beneath the Buchholz-Grüneberg organ. Reward: Halberd of St. Bartholomaei!',
     },
     rooms: [
       {
@@ -1814,11 +1814,11 @@ export const LORE_PAGES = {
   lore_orgel_1867: {
     id: 'lore_orgel_1867',
     icon: '⛪',
-    year: '1867',
-    title: { de: 'St. Bartholomäi, Grüneberg-Orgel & Kantorei', en: 'St. Bartholomaei, Grüneberg Organ & Choir' },
+    year: '1819',
+    title: { de: 'St. Bartholomäi, Buchholz-Grüneberg-Orgel & Kantorei', en: 'St. Bartholomaei, Buchholz-Grüneberg Organ & Choir' },
     text: {
-      de: 'Mit 96 Metern Höhe ist der Backsteinturm von St. Bartholomäi das Wahrzeichen Demmins. Im Inneren erklingt die berühmte Grüneberg-Orgel von 1867 – und seit 1995 füllt die rund 100-köpfige Kantorei unter KMD Prof. Thomas K. Beck das Kirchenschiff mit Musik.',
-      en: 'Rising 96 meters above Pomerania, St. Bartholomaei houses the famed 1867 Grüneberg organ and the 100-member Demmin Kantorei choir led since 1995 by Prof. Thomas K. Beck.',
+      de: 'Mit 96 Metern Höhe ist der Backsteinturm von St. Bartholomäi das Wahrzeichen Demmins. Im Inneren erklingt die berühmte Buchholz-Grüneberg-Orgel (ursprünglich 1818/19 von Buchholz erbaut, später von Barnim Grüneberg zu seinem größten erhaltenen Werk mit 52 Registern erweitert) – und seit 1995 füllt die rund 100-köpfige Kantorei unter KMD Prof. Thomas K. Beck das Kirchenschiff.',
+      en: 'Rising 96 meters above Pomerania, St. Bartholomaei houses the famed Buchholz-Grüneberg organ (originally built 1818–19 by Buchholz and later expanded by Barnim Grüneberg to 52 stops—his largest surviving organ) alongside the 100-member Demmin Kantorei choir led since 1995 by Prof. Thomas K. Beck.',
     },
   },
   lore_pulverturm_1570: {
@@ -1897,8 +1897,8 @@ export const LORE_PAGES = {
     year: '1878',
     title: { de: 'Berliner Nordbahn & Hafenbahn', en: 'Berlin Northern Rail & Harbor Spur' },
     text: {
-      de: '1878 verband die Berliner Nordbahn Demmin mit Berlin und Stralsund. Eine steile Hafenbahn führte direkt hinab zu den Kornspeichern an der Peene – heute lebendig gehalten im Demminer Eisenbahnmuseum!',
-      en: 'In 1878 the Berlin Northern Railway connected Demmin with Berlin and Stralsund, with a harbor spur descending right to the Peene granaries—preserved today at Demmin Railway Museum!',
+      de: '1878 verband die Berliner Nordbahn Demmin mit Berlin und Stralsund. Die Demminer Hafenbahn führte vom Bahnhof direkt zu den Kornspeichern an der Peene – heute lebendig gehalten im Demminer Eisenbahnmuseum!',
+      en: 'In 1878 the Berlin Northern Railway connected Demmin with Berlin and Stralsund, with the Demmin harbor rail linking the station directly to the Peene granaries—preserved today at Demmin Railway Museum!',
     },
   },
   lore_haus_demmin_1140: {
@@ -1924,11 +1924,11 @@ export const LORE_PAGES = {
   lore_heimatmuseum_1924: {
     id: 'lore_heimatmuseum_1924',
     icon: '🏺',
-    year: '1924',
-    title: { de: 'Kreisheimatmuseum & 40.000 Schätze', en: 'Demmin District Museum & 40,000 Artifacts' },
+    year: '1922 / 1925',
+    title: { de: 'Kreisheimatmuseum (seit 1922) & 40.000 Schätze', en: 'Demmin District Museum (Est. 1922) & 40,000 Artifacts' },
     text: {
-      de: 'Einst ehrenamtlich geleitet von Franz Papenfuß (1924–1945) und später Lothar Diemer, sammelte das Demminer Museum rund 40.000 historische Objekte. Heute sichtet der Demminer Heimatverein e.V. den Fundus für ein künftiges Museum!',
-      en: 'Once led by Franz Papenfuß (1924–1945) and Lothar Diemer, Demmin’s museum amassed ~40,000 artifacts—now lovingly catalogued by the Demmin Heritage Society for future exhibitions!',
+      de: 'Das Demminer Heimatmuseum besteht seit 1922; 1925 übernahm der Kreis Demmin die Trägerschaft und es wurde zum Kreisheimatmuseum. Aufbauend auf der Arbeit von Franz Papenfuß (1924–1945) und Lothar Diemer (1945–1956) umfasst der Fundus rund 40.000 Objekte, die heute im ehemaligen Landratsamt in der Adolf-Pompe-Straße 12–15 bewahrt und aufgearbeitet werden!',
+      en: 'Demmin’s local museum was founded in 1922 and became the Kreisheimatmuseum when the district assumed sponsorship in 1925. Built up by Franz Papenfuß (1924–1945) and Lothar Diemer (1945–1956), its ~40,000 artifacts are preserved today at the former district office on Adolf-Pompe-Straße 12–15!',
     },
   },
   lore_stadtbrand_1407: {

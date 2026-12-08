@@ -43,8 +43,8 @@ export const PEOPLE_LORE = {
     role: { de: 'St.-Bartholomäi-Kirche · Pfarramt & Kantorei', en: 'St. Bartholomaei Church · Pastor & Music Director' },
     name: { de: 'Pastor Dr. Christoph Krasemann & KMD Prof. Thomas K. Beck', en: 'Pastor Dr. Krasemann & Prof. Thomas K. Beck' },
     text: {
-      de: 'Kirchenmusikdirektor Prof. Thomas K. Beck (Honorarprofessor der Universität Greifswald) wirkt seit 1995 als A-Kantor an St. Bartholomäi und leitet die rund 100-köpfige Demminer Kantorei (30-jähriges Jubiläum 2025) sowie die berühmte Grüneberg-Orgel von 1867. Pastor Dr. Christoph Krasemann (ordiniert Sept. 2021) führt die Pfarrstelle Demmin I am Kirchplatz 7b.',
-      en: 'Music Director Prof. Thomas K. Beck (University of Greifswald) has served since 1995 as St. Bartholomaei’s cantor, leading the 100-voice Demmin Kantorei choir (30th anniversary in 2025) and its 1867 Grüneberg organ. Pastor Dr. Christoph Krasemann (ordained Sept. 2021) leads Demmin I parish at Kirchplatz 7b.',
+      de: 'Kirchenmusikdirektor Prof. Thomas K. Beck (Honorarprofessor der Universität Greifswald) wirkt seit 1995 als A-Kantor an St. Bartholomäi und leitet die rund 100-köpfige Demminer Kantorei (30-jähriges Jubiläum 2025) sowie die berühmte Buchholz-Grüneberg-Orgel (ursprünglich 1818/19 von Buchholz erbaut, später von Barnim Grüneberg erweitert). Pastor Dr. Christoph Krasemann (ordiniert Sept. 2021) führt die Pfarrstelle Demmin I am Kirchplatz 7b.',
+      en: 'Music Director Prof. Thomas K. Beck (University of Greifswald) has served since 1995 as St. Bartholomaei’s cantor, leading the 100-voice Demmin Kantorei choir (30th anniversary in 2025) and its famed Buchholz-Grüneberg organ (originally built 1818–19 by Buchholz, later expanded by Barnim Grüneberg). Pastor Dr. Christoph Krasemann (ordained Sept. 2021) leads Demmin I parish at Kirchplatz 7b.',
     },
   },
   bio_kati_dittbrenner: {
@@ -100,11 +100,11 @@ export const PEOPLE_LORE = {
   bio_museum_pioneers: {
     id: 'bio_museum_pioneers',
     icon: '🏺',
-    role: { de: 'Kreisheimatmuseum Demmin · Am Hanseufer 1', en: 'Demmin District Museum · Am Hanseufer 1' },
+    role: { de: 'Kreisheimatmuseum Demmin · Adolf-Pompe-Straße 12–15', en: 'Demmin District Museum · Adolf-Pompe-Straße 12–15' },
     name: { de: 'Franz Papenfuß, Lothar Diemer & Demminer Heimatverein', en: 'Franz Papenfuß, Lothar Diemer & Heritage Society' },
     text: {
-      de: '1916 vom „Verein für Heimatpflege“ unter Alexander Rosenbrock gegründet und ab 1924 jahrzehntelang von Franz Papenfuß (1924–1945) und Lothar Diemer (1945–1956) aufgebaut. Zuletzt im historischen Speicher Am Hanseufer 1 beheimatet, werden die 40.000 Schätze heute vom Demminer Heimatverein für ein neues Museum bewahrt.',
-      en: 'Founded in 1916 under Alexander Rosenbrock and built across decades by directors Franz Papenfuß (1924–1945) and Lothar Diemer (1945–1956). Last housed in the historic granary at Am Hanseufer 1, its 40,000 artifacts are now preserved by the Demmin Heritage Society.',
+      de: 'Das Demminer Heimatmuseum besteht seit 1922; 1925 übernahm der Kreis Demmin die Trägerschaft und es wurde zum Kreisheimatmuseum. Über Jahrzehnte von Franz Papenfuß (1924–1945) und Lothar Diemer (1945–1956) aufgebaut, wird der rund 40.000 Objekte umfassende Fundus heute im ehemaligen Landratsamt in der Adolf-Pompe-Straße 12–15 bewahrt und mit Unterstützung des Demminer Heimatvereins aufgearbeitet.',
+      en: 'Demmin’s local museum has existed since 1922; in 1925 the District of Demmin assumed sponsorship, making it the Kreisheimatmuseum. Built across decades by Franz Papenfuß (1924–1945) and Lothar Diemer (1945–1956), its ~40,000-artifact archive is housed today in the former district office at Adolf-Pompe-Straße 12–15.',
     },
   },
 };
@@ -269,10 +269,10 @@ export const NPCS = {
           {
             id: 'david_story_rail',
             branchGroup: 'david_story_end',
-            label: { de: '🚂 Die Geschichte der steilen Demminer Hafenbahn (1878) → +2 Hafenbahn-Eisen', en: '🚂 Story of Demmin’s steep 1878 Harbor Rail → +2 Rail Iron' },
+            label: { de: '🚂 Die Geschichte der Demminer Hafenbahn (1878) → +2 Hafenbahn-Eisen', en: '🚂 Story of Demmin’s 1878 Harbor Rail → +2 Rail Iron' },
             reply: {
-              de: '„Vom Bahnhof ging es steil hinunter zu den Kornspeichern an der Peene! Hier sind 2× original Hafenbahn-Eisen für deine Schmiede am Luisentor!“',
-              en: '“From the station, grain tracks plunged straight to the Peene granaries! Take 2× authentic Rail Iron for the Luisentor forge!”',
+              de: '„Vom Bahnhof führte die Hafenbahn direkt zu den Kornspeichern an der Peene! Hier sind 2× original Hafenbahn-Eisen für deine Schmiede am Luisentor!“',
+              en: '“From the station, the harbor rail linked directly to the Peene granaries! Take 2× authentic Rail Iron for the Luisentor forge!”',
             },
             rewardOnce: { mats: { rail_iron: 2 }, xp: 18, rep: { hanse: 12 } },
           },
@@ -281,8 +281,8 @@ export const NPCS = {
             branchGroup: 'david_story_end',
             label: { de: '📜 Die Rettung des 40.000-Objekte-Heimatarchivs → +2 Sternenstaub & Gelehrten-Ruf', en: '📜 Rescuing the 40,000-object archive → +2 Starlight Dust & Scholars Rep' },
             reply: {
-              de: '„Jede alte Fotografie und Urkunde erzählt ein Stück Demmin! Besuche auch unser altes Museum Am Hanseufer 1 – hier ist ein seltener Fund für deine Alchemie!“',
-              en: '“Every old photograph and charter keeps Demmin alive! Visit our historic granary at Am Hanseufer 1 too—here’s a rare find for your alchemy!”',
+              de: '„Jede alte Fotografie und Urkunde erzählt ein Stück Demmin! Besuche auch den Fundus des Kreisheimatmuseums in der Adolf-Pompe-Straße 12–15 – hier ist ein seltener Fund für deine Alchemie!“',
+              en: '“Every old photograph and charter keeps Demmin alive! Visit the District Museum archive at Adolf-Pompe-Straße 12–15 too—here’s a rare find for your alchemy!”',
             },
             rewardOnce: { mats: { star_dust: 2 }, xp: 18, rep: { scholars: 15 } },
           },
@@ -350,8 +350,8 @@ export const NPCS = {
     name: { de: 'Pastor Dr. Christoph Krasemann & KMD Prof. Beck', en: 'Pastor Dr. Krasemann & Prof. Thomas K. Beck' },
     role: { de: 'St.-Bartholomäi-Kirche · Kirchplatz 7b', en: 'St. Bartholomaei · Kirchplatz 7b' },
     greeting: {
-      de: '„Friede sei mit dir! Prof. Thomas K. Beck entdeckte heute früh, dass unsere 1867er Grüneberg-Orgel im Nebel von selbst klingt – und ein Schatten floh die Kahldenstraße hinab zur Klappbrücke!“',
-      en: '“Peace be with you! Music Director Prof. Thomas K. Beck heard our 1867 Grüneberg organ resonating on its own in the mist—and a dark figure fled down Kahldenstraße toward Kahlden Bridge!”',
+      de: '„Friede sei mit dir! Prof. Thomas K. Beck entdeckte heute früh, dass unsere Buchholz-Grüneberg-Orgel im Nebel von selbst klingt – und ein Schatten floh die Kahldenstraße hinab zur Klappbrücke!“',
+      en: '“Peace be with you! Music Director Prof. Thomas K. Beck heard our Buchholz-Grüneberg organ resonating on its own in the mist—and a dark figure fled down Kahldenstraße toward Kahlden Bridge!”',
     },
     nodes: {
       root: {
@@ -369,7 +369,7 @@ export const NPCS = {
           {
             id: 'barth_talk_music',
             nextNode: 'music_branch',
-            label: { de: '🎼 Über die 1867er Grüneberg-Orgel & 30 Jahre Kantorei sprechen (3 Wege!)', en: '🎼 Talk about the 1867 Organ & Demmin Kantorei (3 Outcomes!)' },
+            label: { de: '🎼 Über die Buchholz-Grüneberg-Orgel & 30 Jahre Kantorei sprechen (3 Wege!)', en: '🎼 Talk about the Buchholz-Grüneberg Organ & Kantorei (3 Outcomes!)' },
           },
         ],
       },
@@ -924,11 +924,11 @@ export const NPCS = {
     id: 'npc_heimatverein',
     bioId: 'bio_museum_pioneers',
     icon: '🦉',
-    name: { de: 'Archiv-Team · Kreisheimatmuseum (Am Hanseufer 1)', en: 'Archive Team · District Museum (Hanseufer 1)' },
-    role: { de: 'Demminer Heimatverein e.V. · 40.000 Exponate', en: 'Demmin Heritage Society · 40,000 Artifacts' },
+    name: { de: 'Archiv-Team · Kreisheimatmuseum (Adolf-Pompe-Str.)', en: 'Archive Team · District Museum (Adolf-Pompe-Str.)' },
+    role: { de: 'Kreisheimatmuseum · Adolf-Pompe-Str. 12–15', en: 'District Museum · Adolf-Pompe-Str. 12–15' },
     greeting: {
-      de: '„Willkommen im historischen Speicher Am Hanseufer 1! Seit 1916 – aufgebaut von Franz Papenfuß & Lothar Diemer – sammelte das Kreisheimatmuseum 40.000 Schätze. Doch ein Archiv-Poltergeist treibt sein Unwesen!“',
-      en: '“Welcome to the historic granary at Am Hanseufer 1! Built since 1916 by Franz Papenfuß & Lothar Diemer, the District Museum holds 40,000 treasures—but an Archive Poltergeist is running loose!”',
+      de: '„Willkommen im ehemaligen Landratsamt in der Adolf-Pompe-Straße 12–15! Seit 1922 besteht das Heimatmuseum (1925 vom Kreis als Kreisheimatmuseum übernommen) mit rund 40.000 Schätzen. Doch ein Archiv-Poltergeist treibt sein Unwesen!“',
+      en: '“Welcome to the former district office at Adolf-Pompe-Straße 12–15! Founded in 1922 and made the Kreisheimatmuseum by the district in 1925, our collection holds ~40,000 treasures—but an Archive Poltergeist is running loose!”',
     },
     nodes: {
       root: {
