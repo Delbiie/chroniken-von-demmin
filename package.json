@@ -1,0 +1,10 @@
+{
+  "name": "hansestadt-demmin-tabletop",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Hansestadt Demmin: Dreistromstadt — A tabletop strategy board game built on the real-world geography of Demmin, Germany.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/engine.test.mjs"
+  }
+}

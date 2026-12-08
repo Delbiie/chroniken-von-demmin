@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Chroniken von Demmin — Das Open-World-Rollenspiel an Peene, Tollense &amp; Trebel mit 45 echten Demminer Orten, Straßen-Navigation, Verliesen &amp; echten Persönlichkeiten." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <title>Chroniken von Demmin — Das Rollenspiel der Drei Ströme</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="app" class="rpg-stage">
+    <canvas id="boardCanvas" aria-label="Echte Straßenkarte von Demmin"></canvas>
+
+    <!-- TOP HERO STATUS BAR -->
+    <header class="hud-top">
+      <div class="hero-summary" id="btnQuickSheet" title="Held, Ausrüstung & Talente öffnen">
+        <div class="hero-crest" id="uiHeroAvatar">🛡️</div>
+        <div class="hero-vitals">
+          <div class="hero-title-row">
+            <strong id="uiHeroName">Hannes</strong>
+            <span class="lv-badge" id="uiHeroLevel">Stufe 1</span>
+            <span class="gold-badge" id="uiHeroGold">65 🪙</span>
+            <span class="comp-chip hidden" id="uiCompChip" title="Aktiver Gefährte">🐶 Bello</span>
+            <span class="buff-chip hidden" id="uiBuffChip" title="Aktiver Mahlzeit-Buff">🍲 Buff</span>
+          </div>
+          <div class="bars-row">
+            <div class="bar-wrap" title="Lebenspunkte">
+              <div class="bar-fill hp" id="barHp" style="width:100%"></div>
+              <span class="bar-lbl" id="lblHp">125 / 125 LP</span>
+            </div>
+            <div class="bar-wrap" title="Mana / Energie">
+              <div class="bar-fill mp" id="barMp" style="width:100%"></div>
+              <span class="bar-lbl" id="lblMp">45 / 45 MP</span>
+            </div>
+            <div class="bar-wrap xp-wrap" title="Erfahrung">
+              <div class="bar-fill xp" id="barXp" style="width:0%"></div>
+              <span class="bar-lbl" id="lblXp">0 / 80 EP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="clock-pill" id="uiClockPill">Tag 1 · 09:00 · 🌅 Morgen · ☀️</div>
+
+      <nav class="hud-nav">
+        <button class="pill-btn" id="btnSheet" type="button">🛡️ <span id="uiNavChar">Held & Talente</span> <span class="pt-dot hidden" id="statPtBadge">2</span></button>
+        <button class="pill-btn" id="btnCompanions" type="button">🤝 <span id="uiNavComp">Gefährten</span> <span class="mini-count" id="uiCompCount">0/4</span></button>
+        <button class="pill-btn" id="btnCrafting" type="button">⚒️ <span id="uiNavCraft">Handwerk</span></button>
+        <button class="pill-btn" id="btnQuests" type="button">📜 <span id="uiNavQuests">Quests & Ruf</span></button>
+        <button class="pill-btn" id="btnCodex" type="button">📖 <span id="uiNavCodex">Kodex</span></button>
+        <button class="pill-btn pill-gold" id="btnSettings" type="button" title="Einstellungen / Sprache">⚙️ <span id="uiNavSettings">Optionen</span></button>
+      </nav>
+    </header>
+
+    <!-- WALKING / EXPLORE PROMPT BANNER -->
+    <div class="walk-banner" id="walkBanner" aria-live="polite">
+      <span id="walkBannerText">📍 Du bist hier: Marktplatz · Klicke einen Ort auf der Karte!</span>
+    </div>
+
+    <!-- TOAST FEEDBACK -->
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+    <!-- BOTTOM-LEFT: ACTIVE MAIN QUEST + REAL MAP CONTROLS -->
+    <section class="hud-bl">
+      <div class="quest-tracker" id="questTracker">
+        <div class="qt-kicker">⭐ <span id="qtChapter">Kapitel I</span></div>
+        <div class="qt-title" id="qtTitle">Das Echo von St. Bartholomäi</div>
+        <div class="qt-desc" id="qtDesc"></div>
+        <div class="qt-foot">
+          <span class="qt-loc" id="qtLoc">📍 St. Bartholomäi</span>
+          <button class="mini-btn" id="btnLocateMainQuest" type="button">📍 <span id="uiLocateQ">Zeigen</span></button>
+        </div>
+      </div>
+
+      <div class="map-controls">
+        <div class="seg-bar" id="mapStyleBar">
+          <button class="seg-btn" data-style="antique" type="button" id="uiStyleAntique">📜 Hanse</button>
+          <button class="seg-btn active" data-style="streets" type="button" id="uiStyleStreets">🗺️ Stadtplan</button>
+          <button class="seg-btn" data-style="satellite" type="button" id="uiStyleSat">🛰️ Satellit</button>
+        </div>
+        <div class="tool-btns">
+          <button class="mini-btn hero-find-btn" id="btnFindHero" type="button" title="Auf meine Position zentrieren">📍 <span id="uiFindHeroLbl">Zu mir</span></button>
+          <button class="mini-btn" id="btnZoomIn" type="button" title="Zoom +">＋</button>
+          <button class="mini-btn" id="btnZoomOut" type="button" title="Zoom −">－</button>
+          <button class="mini-btn" id="btnCenter" type="button" title="Ganz Demmin zeigen">⌖</button>
+          <button class="mini-btn" id="btnLabels" type="button" title="Alle Ortsnamen ein/aus">🏷️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM-CENTER: CURRENT REAL DEMMIN LOCATION RPG ACTION HUB -->
+    <section class="hud-bc" id="locationHub">
+      <div class="loc-hub-head">
+        <div>
+          <span class="loc-kicker" id="hubDistrict"></span>
+          <h2 id="hubName">Marktplatz & Rathaus</h2>
+        </div>
+        <span class="loc-addr" id="hubAddr">Markt 1, 17109 Demmin</span>
+      </div>
+      <p class="loc-desc" id="hubDesc"></p>
+      <div class="hub-actions" id="hubActions"></div>
+    </section>
+  </div>
+
+  <!-- MODAL: CHARACTER CREATION STUDIO -->
+  <dialog id="creatorDialog" class="rpg-modal modal-xl">
+    <div class="modal-body">
+      <div class="creator-top">
+        <div>
+          <h2 id="uiCreatorTitle">⚔️ Helden-Erstellung · Demmin RPG</h2>
+          <p class="lead" id="uiCreatorLead"></p>
+        </div>
+        <div class="lang-switch">
+          <button class="lang-btn active" data-set-lang="de" type="button">🇩🇪 DE</button>
+          <button class="lang-btn" data-set-lang="en" type="button">🇬🇧 EN</button>
+        </div>
+      </div>
+
+      <div class="creator-grid">
+        <div class="creator-col">
+          <div class="field-block">
+            <label id="uiHeroNameLbl">Name deines Helden</label>
+            <div class="name-row">
+              <input type="text" id="inputHeroName" maxlength="28" value="Hannes vom Bollwerk" />
+              <button class="mini-btn" id="btnRandomName" type="button">🎲 Zufall</button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <label id="uiAvatarLbl">Wappen / Portrait</label>
+            <div class="avatar-row" id="avatarPicker"></div>
+          </div>
+
+          <div class="field-block">
+            <label id="uiOriginLbl">Deine Heimat in Demmin</label>
+            <div class="origin-grid" id="originPicker"></div>
+          </div>
+
+          <div class="field-block">
+            <div class="stats-header">
+              <label id="uiStatsLbl">Attribute verteilen</label>
+              <span class="pts-pill" id="uiCreatorPts">Freie Punkte: 5</span>
+            </div>
+            <div class="stat-alloc-list" id="statAllocList"></div>
+            <div class="preview-strip" id="creatorPreview"></div>
+          </div>
+        </div>
+
+        <div class="creator-col">
+          <div class="field-block">
+            <label id="uiClassLbl">Wähle deine Klasse</label>
+            <div class="class-grid" id="classPicker"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot space-between">
+        <button class="pill-btn hidden" id="btnResumeSave" type="button">▶️ Gespeicherten Spielstand fortsetzen</button>
+        <button class="cta-gold" id="btnBeginAdventure" type="button">⚔️ Abenteuer in Demmin beginnen!</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: ACTIVE TACTICAL RPG BATTLE (60 FPS Canvas + Timing Strike + Parry + Guard Break!) -->
+  <dialog id="battleDialog" class="rpg-modal modal-wide">
+    <div class="modal-body">
+      <div class="battle-stage-wrap">
+        <canvas id="battleStageCanvas" width="640" height="170"></canvas>
+        <div class="intent-pill" id="batEnemyIntent">⚠️ Nächster Zug: Angriff</div>
+      </div>
+
+      <div class="battle-arena" style="margin-top:8px;">
+        <div class="combatant enemy-box">
+          <div class="comb-icon" id="batEnemyIcon">👻</div>
+          <div class="comb-info">
+            <div class="comb-name" id="batEnemyName">Peene-Nebelgeist</div>
+            <div class="comb-meta" id="batEnemyMeta"></div>
+            <div class="bar-wrap lg">
+              <div class="bar-fill enemy" id="batEnemyHpBar" style="width:100%"></div>
+              <span class="bar-lbl" id="batEnemyHpLbl">42 / 42 LP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vs-badge">VS</div>
+
+        <div class="combatant hero-box">
+          <div class="comb-icon" id="batHeroIcon">🛡️</div>
+          <div class="comb-info">
+            <div class="comb-name" id="batHeroName">Held</div>
+            <div class="bar-wrap lg">
+              <div class="bar-fill hp" id="batHeroHpBar" style="width:100%"></div>
+              <span class="bar-lbl" id="batHeroHpLbl">100 / 100 LP</span>
+            </div>
+            <div class="bar-wrap" style="margin-top:4px;">
+              <div class="bar-fill mp" id="batHeroMpBar" style="width:100%"></div>
+              <span class="bar-lbl" id="batHeroMpLbl">40 / 40 MP</span>
+            </div>
+            <div class="bat-comp-note" id="batCompNote"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="battle-log" id="battleLog"></div>
+      <div id="battleTimingHost"></div>
+      <div class="battle-controls" id="battleControls"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: INTERACTIVE PEENE FISHING MINI-GAME -->
+  <dialog id="fishingDialog" class="rpg-modal">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 id="uiFishTitle">🎣 Peene-Angeln · Interaktiv</h2>
+        <button class="close-x" id="btnCloseFish" type="button">✕</button>
+      </div>
+      <p class="lead" id="fishStatus">🌊 Warte auf einen Anbiss in der Peene…</p>
+      <canvas id="fishingCanvas" width="480" height="145" class="mini-game-canvas"></canvas>
+      <div class="modal-foot" style="justify-content:center;">
+        <button class="cta-gold" id="btnFishHold" type="button" style="width:100%;">🎣 HALTEN / ZIEHEN (Leertaste oder Gedrückt halten)</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: INTERACTIVE 3-RING LOCKPICKING MINI-GAME -->
+  <dialog id="lockpickDialog" class="rpg-modal">
+    <div class="modal-body" style="text-align:center;">
+      <div class="modal-head">
+        <h2 id="uiLockTitle">🗝️ Hanse-Schloss knacken</h2>
+        <button class="close-x" id="btnCloseLock" type="button">✕</button>
+      </div>
+      <p class="lead" id="lockStatus">🗝️ Ring 1/3 einrasten, wenn die Kerbe oben ist!</p>
+      <canvas id="lockpickCanvas" width="240" height="190" class="mini-game-canvas" style="max-width:240px;margin:0 auto;"></canvas>
+      <div class="modal-foot" style="justify-content:center;">
+        <button class="cta-gold" id="btnLockStrike" type="button" style="width:100%;">🗝️ EINRASTEN! (Leertaste / Klick)</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: 3-ROOM MULTI-STAGE DUNGEON CRAWLER -->
+  <dialog id="dungeonDialog" class="rpg-modal modal-wide">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 id="uiDungTitle">🏰 Verlies</h2>
+        <button class="close-x" id="btnDungClose" type="button">✕</button>
+      </div>
+      <div class="dung-progress" id="dungProgress"></div>
+      <div class="npc-speech" id="dungRoomDesc"></div>
+      <div class="npc-choices" id="dungActions"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: BEERMANN ARENA TOURNAMENT -->
+  <dialog id="arenaDialog" class="rpg-modal modal-wide">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 id="uiArenaTitle">🏟️ Beermann Arena & Friesenhalle</h2>
+        <button class="close-x" data-close="arenaDialog" type="button">✕</button>
+      </div>
+      <p class="lead" id="uiArenaLead"></p>
+      <div class="quest-list" id="arenaLadder"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: TAVERN DICE MINI-GAME ("Peene 17+4") -->
+  <dialog id="diceDialog" class="rpg-modal">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 id="uiDiceTitle">🎲 Kleine Hafenklause · Peene 17+4</h2>
+        <button class="close-x" data-close="diceDialog" type="button">✕</button>
+      </div>
+      <p class="lead" id="uiDiceLead"></p>
+      <div class="dice-table" id="diceTable"></div>
+      <div class="hub-actions" id="diceControls" style="margin-top:12px;"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: DYNAMIC DEMMIN WORLD EVENT -->
+  <dialog id="eventDialog" class="rpg-modal">
+    <div class="modal-body">
+      <div class="npc-head">
+        <div class="npc-portrait" id="evIcon">🔶</div>
+        <div>
+          <h2 id="evTitle">Ereignis in Demmin</h2>
+        </div>
+      </div>
+      <div class="npc-speech" id="evDesc"></div>
+      <div class="npc-choices" id="evChoices"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: NPC BRANCHING DIALOGUE -->
+  <dialog id="npcDialog" class="rpg-modal">
+    <div class="modal-body">
+      <div class="npc-head">
+        <div class="npc-portrait" id="npcIcon">👩‍💼</div>
+        <div>
+          <h2 id="npcName">Bürgermeister Thomas Witkowski</h2>
+          <div class="npc-role" id="npcRole">Rathaus am Markt 1</div>
+        </div>
+        <button class="close-x" data-close="npcDialog" type="button" style="margin-left:auto;">✕</button>
+      </div>
+      <div class="npc-bio hidden" id="npcBioBox"></div>
+      <div class="npc-speech" id="npcSpeech"></div>
+      <div class="npc-choices" id="npcChoices"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: CHARACTER SHEET, INVENTORY & PERKS -->
+  <dialog id="sheetDialog" class="rpg-modal modal-xl">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 id="uiSheetTitle">🛡️ Held, Ausrüstung & Talente</h2>
+        <button class="close-x" data-close="sheetDialog" type="button">✕</button>
+      </div>
+      <div class="sheet-grid">
+        <div>
+          <div class="unspent-banner hidden" id="sheetUnspentBanner"></div>
+          <div class="sheet-stats" id="sheetStats"></div>
+          <div class="sheet-derived" id="sheetDerived"></div>
+          <h3 class="sub-h" style="margin-top:10px;">⚡ Skills</h3>
+          <div class="sheet-skills-list" id="sheetSkills"></div>
+        </div>
+        <div>
+          <h3 class="sub-h" id="uiEquipLbl">Ausrüstung</h3>
+          <div class="equip-grid" id="equipGrid"></div>
+          <h3 class="sub-h" id="uiBagLbl" style="margin-top:12px;">Rucksack</h3>
+          <div class="bag-list" id="bagList"></div>
+          <h3 class="sub-h" id="uiPerksLbl" style="margin-top:14px;">✨ Helden-Talente (Perks)</h3>
+          <div class="unspent-banner hidden" id="perkUnspentBanner"></div>
+          <div class="shop-grid" id="perksGrid"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: COMPANIONS PARTY -->
+  <dialog id="companionsDialog" class="rpg-modal modal-wide">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 id="uiCompTitle">🤝 Gefährten in Demmin</h2>
+        <button class="close-x" data-close="companionsDialog" type="button">✕</button>
+      </div>
+      <p class="lead" id="uiCompLead"></p>
+      <div class="shop-grid" id="companionsGrid"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: CRAFTING, ALCHEMY & LUISENTOR FORGE -->
+  <dialog id="craftingDialog" class="rpg-modal modal-xl">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 id="uiCraftTitle">⚒️ Handwerk, Alchemie & Schmiede</h2>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="gold-badge" id="craftGoldBadge">65 🪙</span>
+          <button class="close-x" data-close="craftingDialog" type="button">✕</button>
+        </div>
+      </div>
+      <h3 class="sub-h" id="uiMatHead">Deine Materialien</h3>
+      <div class="mat-strip" id="matStrip"></div>
+
+      <h3 class="sub-h" id="uiForgeHead" style="margin-top:14px;">🔥 Schmiede am Luisentor</h3>
+      <div id="forgeTimingHost"></div>
+      <div class="equip-grid" id="forgeGrid"></div>
+
+      <h3 class="sub-h" id="uiCookHead" style="margin-top:14px;">🍲 Demmin-Küche (3-Kampf-Buffs!)</h3>
+      <div class="shop-grid" id="cookGrid"></div>
+
+      <h3 class="sub-h" id="uiRecipeHead" style="margin-top:14px;">⚗️ Rezepte</h3>
+      <div class="shop-grid" id="recipeGrid"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: HANSEATIC SHOP -->
+  <dialog id="shopDialog" class="rpg-modal modal-wide">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 id="uiShopTitle">🛒 Hanse-Händler</h2>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="gold-badge" id="shopGoldBadge">60 🪙</span>
+          <button class="close-x" data-close="shopDialog" type="button">✕</button>
+        </div>
+      </div>
+      <div class="shop-grid" id="shopGrid"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: QUESTS, BOUNTIES & FACTIONS -->
+  <dialog id="questDialog" class="rpg-modal modal-xl">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 id="uiQuestsTitle">📜 Quests, Steckbriefe & Demmin-Fraktionen</h2>
+        <button class="close-x" data-close="questDialog" type="button">✕</button>
+      </div>
+      <h3 class="sub-h" id="uiFactionsHead">🏛️ Ansehen bei Demmins Fraktionen</h3>
+      <div class="factions-grid" id="factionsGrid"></div>
+
+      <h3 class="sub-h" id="uiBountiesHead" style="margin-top:14px;">📋 Schwarzes Brett (Steckbriefe)</h3>
+      <div class="shop-grid" id="bountiesGrid"></div>
+
+      <h3 class="sub-h" id="uiMainQHead" style="margin-top:14px;">Hauptgeschichte</h3>
+      <div class="quest-list" id="mainQuestList"></div>
+
+      <h3 class="sub-h" id="uiSideQHead" style="margin-top:14px;">Nebenquests</h3>
+      <div class="quest-list" id="sideQuestList"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: DEMMIN CODEX (LORE & BESTIARY) -->
+  <dialog id="codexDialog" class="rpg-modal modal-xl">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 id="uiCodexTitle">📖 Demmin-Kodex</h2>
+        <button class="close-x" data-close="codexDialog" type="button">✕</button>
+      </div>
+      <div class="seg-bar" style="margin-bottom:12px;">
+        <button class="seg-btn active" id="tabCodexLore" type="button">📜 Chronik</button>
+        <button class="seg-btn" id="tabCodexPeople" type="button">👤 Persönlichkeiten</button>
+        <button class="seg-btn" id="tabCodexBestiary" type="button">👾 Bestiarium</button>
+      </div>
+      <div class="shop-grid" id="codexGrid"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: SETTINGS -->
+  <dialog id="settingsDialog" class="rpg-modal">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 id="uiSettingsTitle">⚙️ Einstellungen</h2>
+        <button class="close-x" data-close="settingsDialog" type="button">✕</button>
+      </div>
+      <div class="set-row">
+        <label id="uiLangLbl">Sprache / Language</label>
+        <div class="seg-bar">
+          <button class="seg-btn" data-set-lang="de" type="button">🇩🇪 Deutsch</button>
+          <button class="seg-btn" data-set-lang="en" type="button">🇬🇧 English</button>
+        </div>
+      </div>
+      <div class="set-row">
+        <label id="uiStyleLbl">Kartenstil (Echtes Demmin)</label>
+        <div class="seg-bar">
+          <button class="seg-btn" data-set-style="antique" type="button" id="uiSetAntique">📜 Hanse</button>
+          <button class="seg-btn" data-set-style="streets" type="button" id="uiSetStreets">🗺️ Stadtplan</button>
+          <button class="seg-btn" data-set-style="satellite" type="button" id="uiSetSat">🛰️ Satellit</button>
+        </div>
+      </div>
+      <div class="set-row">
+        <label id="uiSoundLbl">RPG-Soundeffekte</label>
+        <button class="pill-btn" id="btnToggleSound" type="button">🔊 Aktiviert</button>
+      </div>
+      <div class="set-row">
+        <label id="uiTimingLbl">⚡ Aktives Kampf-Timing (Schlag & Parade)</label>
+        <button class="pill-btn" id="btnToggleTiming" type="button">⚡ Aktiviert</button>
+      </div>
+      <hr class="sep" />
+      <div class="modal-foot space-between">
+        <button class="pill-btn pill-gold" id="btnOpenNewHero" type="button"><span id="uiNewHeroBtn">🆕 Neuen Helden erstellen</span></button>
+        <button class="cta-gold" data-close="settingsDialog" type="button" id="uiSetClose">Schließen</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: CAMPAIGN VICTORY -->
+  <dialog id="victoryDialog" class="rpg-modal">
+    <div class="modal-body" style="text-align:center;">
+      <div style="font-size:48px;margin-bottom:8px;">🏆👑</div>
+      <h2 id="uiCampWinTitle" style="color:#fde047;margin:0 0 10px;">HELD VON HANSESTADT DEMMIN!</h2>
+      <p class="lead" id="uiCampWinSub"></p>
+      <div class="modal-foot" style="justify-content:center;">
+        <button class="cta-gold" data-close="victoryDialog" type="button" id="uiKeepExploring">Demmin weiter erkunden</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="src/ui/app.js"></script>
+</body>
+</html>
