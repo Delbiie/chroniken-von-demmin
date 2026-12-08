@@ -285,12 +285,14 @@ test('Heimatmuseum is at Adolf-Pompe-Straße 12–15, historical facts are accur
   assert.ok(LOCATION_BY_ID.heimatmuseum.address.includes('Adolf-Pompe-Straße 12–15'));
 
   // Regression guard for corrected Demmin historical facts
-  const allText = JSON.stringify({ LOCATIONS, LORE_PAGES, PEOPLE_LORE, NPCS });
+  const allText = JSON.stringify({ LOCATIONS, LORE_PAGES, PEOPLE_LORE, NPCS, ENEMIES, QUESTS });
   assert.ok(!allText.includes('1867er'), 'Organ must not be labeled 1867er');
   assert.ok(!allText.includes('von 1867'), 'Organ must not be labeled von 1867');
   assert.ok(!allText.includes('steilen Demminer Hafenbahn'), 'Hafenbahn was not steep');
   assert.ok(!allText.includes('steile Hafenbahn'), 'Hafenbahn was not steep');
   assert.ok(!allText.includes('Am Hanseufer 1'), 'Museum is not at Am Hanseufer 1');
+  assert.ok(!allText.includes('vom Hanseufer'), 'Museum poltergeist is not at Hanseufer');
+  assert.ok(!allText.includes('Heimatverein am Hanseufer'), 'Museum quest is not at Hanseufer');
   assert.ok(LORE_PAGES.lore_heimatmuseum_1924.text.de.includes('1922'));
   assert.ok(LORE_PAGES.lore_heimatmuseum_1924.text.de.includes('1925'));
 

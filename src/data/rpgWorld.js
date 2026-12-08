@@ -963,7 +963,7 @@ export const ENEMIES = {
     special: 'heavy',
     loot: 'biber_water',
     matDrop: 'star_dust',
-    name: { de: 'Archiv-Poltergeist vom Hanseufer', en: 'Hanseufer Archive Poltergeist' },
+    name: { de: 'Archiv-Poltergeist des Kreisheimatmuseums', en: 'District Museum Archive Poltergeist' },
   },
   ember_phantom: {
     id: 'ember_phantom',
@@ -2204,7 +2204,7 @@ export const QUESTS = [
     isMain: false,
     targetLoc: 'heimatmuseum',
     title: { de: 'Nebenquest: Spuk im Kreisheimatmuseum', en: 'Side Quest: Haunting at the District Museum' },
-    desc: { de: 'Hilf dem Demminer Heimatverein am Hanseufer gegen den Archiv-Poltergeist und gewinne Eule Franz!', en: 'Aid the Demmin Heritage Society at Hanseufer against the Archive Poltergeist and earn Owl Franz!' },
+    desc: { de: 'Hilf dem Archiv-Team in der Adolf-Pompe-Straße 12–15 gegen den Archiv-Poltergeist und gewinne Eule Franz!', en: 'Aid the archive team at Adolf-Pompe-Straße 12–15 against the Archive Poltergeist and earn Owl Franz!' },
     reward: { xp: 65, gold: 45, mats: { star_dust: 2 }, rep: { scholars: 25 } },
   },
   {
